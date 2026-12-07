@@ -312,6 +312,9 @@ function createUsageStatisticsChunk(
   const cachedInputTokens = usage?.cacheRead;
   const cacheWriteTokens = usage?.cacheWrite;
   const reasoningTokens = usage?.reasoning;
+  // Catalog price is only known for priced models; local models report 0.
+  const costUsd =
+    usage?.cost && usage.cost.total > 0 ? usage.cost.total : undefined;
   if (
     promptTokens === undefined &&
     completionTokens === undefined &&
@@ -340,6 +343,7 @@ function createUsageStatisticsChunk(
       ? { reasoning_tokens: reasoningTokens }
       : {}),
     ...(contextTokens !== undefined ? { context_tokens: contextTokens } : {}),
+    ...(costUsd !== undefined ? { cost_usd: costUsd } : {}),
   } as unknown as LettaStreamingResponse;
 }
 

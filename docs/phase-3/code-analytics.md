@@ -31,7 +31,7 @@ Reproduce: `pip install lizard`, `npm i -g cloc`, then run
 | P2 | permissions/explanation.ts | 122 | 146 | 10 | 10 | 3.90 | 4.60 | 11 | 11 | 0 | 0 |
 | P2 | tools/manager.ts | 2156 | 2156 | 125 | 125 | 3.71 | 3.71 | 52 | 52 | 4 | 4 |
 | P3 | backend/local/local-store.ts | 2990 | 2990 | 164 | 164 | 3.92 | 3.92 | 24 | 24 | 3 | 3 |
-| P3 | backend/dev/provider-turn-executor.ts | 489 | 492 | 27 | 27 | 3.81 | 3.93 | 18 | 20 | 2 | 2 |
+| P3 | backend/dev/provider-turn-executor.ts | 489 | 478 | 27 | 28 | 3.81 | 3.39 | 18 | 18 | 2 | 1 |
 | P3 | backend/local/local-executor-factory.ts | 70 | 73 | 2 | 2 | 2.50 | 2.50 | 4 | 4 | 0 | 0 |
 | P3 | cli/subcommands/router.ts | 152 | 155 | 4 | 4 | 17.00 | 17.25 | 38 | 39 | 2 | 2 |
 | NEW | backend/local/run-replay.ts | n/a | 234 | n/a | 9 | n/a | 3.11 | n/a | 11 | n/a | 0 |
@@ -54,9 +54,9 @@ Phase 3, **NEW** files added in Phase 3.
 
 ## Complexity hotspots and how each was addressed
 
-Every function above CCN 15 in these files predates Phase 3 and none of them
-grew, apart from `runSubcommand` going from 38 to 39 for the one new `replay`
-route.
+Every function above CCN 15 in these files predates Phase 3. One was removed
+from the hotspot list (`createUsageStatisticsChunk`), and the only one that
+grew is `runSubcommand`, from 38 to 39 for the one new `replay` route.
 
 | Function (file) | CCN before → after | How it was addressed |
 |---|---|---|
@@ -65,6 +65,7 @@ route.
 | `getResultElement` (ToolCallMessageRich.tsx) | 92 → 92 | Not touched in Phase 3 |
 | `backfillBuffers` (backfill.ts) | 71 → 71 | Not touched in Phase 3 |
 | `checkPermissionForEngine` (checker.ts) | 48 → 48 | Replay records permission decisions in `explanation.ts`, outside the checker |
+| `createUsageStatisticsChunk` (provider-turn-executor.ts) | 17 → 6 | Adding `cost_usd` first pushed it to 20, so the chain of optional fields was replaced by a `definedNumberFields` helper, taking it below the hotspot line |
 | `runSubcommand` (router.ts) | 38 → 39 | One added case for `letta replay`; the command body lives in `replay.ts` |
 
 Design choices that kept new code simple: the budget rules sit in a pure,

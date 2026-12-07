@@ -673,6 +673,39 @@ describe("ProviderTurnExecutor", () => {
     expect(usage?.context_tokens).toBe(1025);
   });
 
+  test("reports cost_usd only when the model has catalog pricing", async () => {
+    async function usageFor(total: number) {
+      const finalMessage = assistantMessage({
+        input: 100,
+        output: 50,
+        cacheRead: 0,
+        cacheWrite: 0,
+        totalTokens: 150,
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total },
+      });
+      const adapter: ProviderStreamAdapter = {
+        async *stream() {
+          yield providerStreamPart(
+            part({ type: "done", reason: "stop", message: finalMessage }),
+          );
+        },
+      };
+      const chunks = await collect(
+        await new ProviderTurnExecutor(adapter).execute(input()),
+      );
+      return chunks.find(
+        (chunk) => chunk.message_type === "usage_statistics",
+      ) as { cost_usd?: number; prompt_tokens?: number } | undefined;
+    }
+
+    const priced = await usageFor(0.0042);
+    expect(priced?.cost_usd).toBe(0.0042);
+    expect(priced?.prompt_tokens).toBe(100);
+    const unpriced = await usageFor(0);
+    expect(unpriced).toBeDefined();
+    expect(unpriced && "cost_usd" in unpriced).toBe(false);
+  });
+
   test("normalizes provider errors into local error chunks", async () => {
     const adapter: ProviderStreamAdapter = {
       async *stream() {

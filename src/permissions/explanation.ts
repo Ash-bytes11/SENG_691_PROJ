@@ -1,3 +1,8 @@
+import { getRuntimeContext } from "@/runtime-context";
+import {
+  appendAuditEvent,
+  localConversationDir,
+} from "@/utils/local-audit-events";
 import type {
   PermissionCheckResult,
   PermissionCheckTrace,
@@ -86,6 +91,7 @@ export function formatPermissionDecision(
 
 export function recordPermissionDecision(
   result: PermissionCheckResult,
+  toolCallId?: string | null,
 ): PermissionDecisionRecord {
   lastPermissionDecision = {
     decision: result.decision,
@@ -94,6 +100,27 @@ export function recordPermissionDecision(
     trace: result.trace,
     recordedAt: new Date().toISOString(),
   };
+
+  const conversationId =
+    getRuntimeContext()?.conversationId ??
+    process.env.LETTA_CONVERSATION_ID ??
+    process.env.CONVERSATION_ID;
+
+  if (conversationId) {
+    const agentId = getRuntimeContext()?.agentId ?? process.env.LETTA_AGENT_ID;
+
+    appendAuditEvent(localConversationDir(conversationId, agentId), {
+      type: "permission_decision",
+      timestamp: lastPermissionDecision.recordedAt,
+      toolName:
+        result.trace?.canonicalToolName ?? result.trace?.toolName ?? "unknown",
+      toolCallId: toolCallId ?? undefined,
+      decision: result.decision,
+      matchedRule: result.matchedRule,
+      reason: result.reason,
+      explanation: formatLastPermissionDecision(),
+    });
+  }
   return lastPermissionDecision;
 }
 

@@ -914,6 +914,6 @@ export async function checkPermissionWithHooks(
       message: result.reason,
     });
   }
-  recordPermissionDecision(result);
+  recordPermissionDecision(result, modPermissionOptions.toolCallId);
   return result;
 }

@@ -280,7 +280,7 @@ export class LocalBackendNotFoundError extends Error {
 type LocalContentPart = LocalTextContent | LocalImageContent;
 type LocalToolCallContent = LocalToolCall;
 
-function encodePathSegment(value: string): string {
+export function encodePathSegment(value: string): string {
   return Buffer.from(value).toString("base64url");
 }
 

@@ -44,3 +44,4 @@ sequence was reproduced headless on a local Ollama model.
 * Headless `--conversation` cannot be combined with `--agent`. Pass only `--conversation`.
 
 Figures were rendered from the text outputs with Pillow; `replay.png` is a headless Edge screenshot of `replay.html`.
+`figures/s6-replay-excerpt.png` shows 5 of the 44 events (first prompt, one permission decision, the last tool call, the budget stop, one compaction), rendered with replay's own HTML renderer from `replay.json` and captured with headless Chrome; long fields are trimmed.

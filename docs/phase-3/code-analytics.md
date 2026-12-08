@@ -13,6 +13,7 @@ Reproduce: `pip install lizard`, `npm i -g cloc`, then run
 
 | Group | File | LOC p2 | LOC p3 | Funcs p2 | Funcs p3 | Avg CCN p2 | Avg CCN p3 | Max CCN p2 | Max CCN p3 | CCN>15 p2 | CCN>15 p3 |
 | P2 | backend/local/compaction.ts | 778 | 778 | 44 | 44 | 4.11 | 4.11 | 16 | 16 | 1 | 1 |
+| P2 | backend/local/compaction.ts | 778 | 778 | 44 | 44 | 4.11 | 4.11 | 16 | 16 | 1 | 1 |
 | P2 | backend/local/compaction-facts.ts | 302 | 302 | 21 | 21 | 4.81 | 4.81 | 20 | 20 | 1 | 1 |
 | P2 | backend/local/local-backend.ts | 924 | 924 | 40 | 40 | 3.77 | 3.77 | 23 | 23 | 1 | 1 |
 | P2 | backend/local/local-message.ts | 107 | 107 | 2 | 2 | 3.50 | 3.50 | 6 | 6 | 0 | 0 |
@@ -34,13 +35,14 @@ Reproduce: `pip install lizard`, `npm i -g cloc`, then run
 | P3 | backend/dev/provider-turn-executor.ts | 489 | 478 | 27 | 28 | 3.81 | 3.39 | 18 | 18 | 2 | 1 |
 | P3 | backend/local/local-executor-factory.ts | 70 | 73 | 2 | 2 | 2.50 | 2.50 | 4 | 4 | 0 | 0 |
 | P3 | cli/subcommands/router.ts | 152 | 155 | 4 | 4 | 17.00 | 17.25 | 38 | 39 | 2 | 2 |
-| NEW | backend/local/run-replay.ts | n/a | 234 | n/a | 9 | n/a | 3.11 | n/a | 11 | n/a | 0 |
+| NEW | backend/local/run-replay.ts | n/a | 256 | n/a | 11 | n/a | 3.00 | n/a | 11 | n/a | 0 |
 | NEW | cli/subcommands/replay.ts | n/a | 56 | n/a | 2 | n/a | 6.00 | n/a | 11 | n/a | 0 |
 | NEW | utils/local-audit-events.ts | n/a | 49 | n/a | 2 | n/a | 3.00 | n/a | 3 | n/a | 0 |
 | NEW | backend/local/budgeted-turn-executor.ts | n/a | 214 | n/a | 19 | n/a | 2.42 | n/a | 7 | n/a | 0 |
 | NEW | backend/local/task-budget-settings.ts | n/a | 87 | n/a | 3 | n/a | 6.00 | n/a | 8 | n/a | 0 |
 | NEW | backend/local/task-budget-tracker.ts | n/a | 162 | n/a | 10 | n/a | 3.20 | n/a | 7 | n/a | 0 |
 | NEW | cli/helpers/event-status-lines.ts | n/a | 55 | n/a | 5 | n/a | 4.20 | n/a | 7 | n/a | 0 |
+| NEW | backend/local/replay-redaction.ts | n/a | 58 | n/a | 7 | n/a | 1.43 | n/a | 3 | n/a | 0 |
 
 Groups: **P2** files changed in Phase 2, **P3** existing files changed in
 Phase 3, **NEW** files added in Phase 3.
@@ -49,7 +51,7 @@ Phase 3, **NEW** files added in Phase 3.
 
 | Feature | Files | Code lines | Functions | Avg CCN | Max CCN | Functions over CCN 15 |
 |---|---|---|---|---|---|---|
-| Agent run replay and audit export | 3 | 339 | 13 | 3.54 | 11 | 0 |
+| Agent run replay and audit export | 4 | 419 | 22 | 2.77 | 11 | 0 |
 | Per task resource budgets | 4 | 518 | 37 | 3.16 | 8 | 0 |
 
 ## Complexity hotspots and how each was addressed

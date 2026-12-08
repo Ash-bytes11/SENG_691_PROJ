@@ -1,0 +1,10 @@
+{
+  "taskBudgets": {
+    "enabled": true,
+    "maxInputTokens": 2000000,
+    "maxOutputTokens": 100000,
+    "maxToolCalls": 6,
+    "maxRunTimeSeconds": 1800,
+    "warnAtFraction": 0.75
+  }
+}

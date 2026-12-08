@@ -1,0 +1,42 @@
+# Adaptive compaction triggered by a lowered context window (headless, no /compact)
+# agent model_settings.context_window_limit: 65536 -> 30000 for this message, then restored to 65536
+# trigger point = window - min(16384, 20% of window) = 30000 - 6000 = 24000 tokens; context before the message ~25.6k
+$ LETTA_LOCAL_BACKEND_DIR="$PWD/.letta/phase3-local-backend" LETTA_CODE_LOCAL_PROVIDER_TIMEOUT_MS=false \
+    node letta.js --backend local --conversation local-conv-1 --permission-mode standard \
+    --output-format stream-json -p 'Read scratch/budget-demo.md once and tell me how many Step lines it has.'
+
+
+[compaction 1] event_message compaction {"trigger":"context_window_limit"}
+  terminal line: ~2k → ~2k tokens (14% smaller) · near context limit · 5 facts kept
+  messages: 15 -> 11   tokens (history): 2074 -> 1783   window: 30000
+  facts_preserved: {"files":3,"commands":0,"errors":0,"requirements":2,"decisions":0,"openTasks":0}
+  budget_reason: ~2k of 30k tokens in use (7%): 450 word summary, tool output compressed to 800 chars.
+  summary (first 300 chars): 1. **High level goals**: Establish a connection via Letta Code CLI v0.34.2 for the SENG_691 Group Project located at `C:\2026_Fall\691 Stuff\Group_Project\SENG_691_PROJ`. The high-level goal is executing Phase 3 tasks related to resource budgets and analytics, evidenced by recent commits on branch `...
+  step usage: context_tokens=26139
+
+[compaction 2] event_message compaction {"trigger":"context_window_limit"}
+  terminal line: ~2k → ~2k tokens (19% smaller) · near context limit · 5 facts kept
+  messages: 12 -> 8   tokens (history): 2027 -> 1644   window: 30000
+  facts_preserved: {"files":3,"commands":0,"errors":0,"requirements":2,"decisions":0,"openTasks":0}
+  budget_reason: ~2k of 30k tokens in use (7%): 450 word summary, tool output compressed to 800 chars.
+  summary (first 300 chars): **High level goals**: Establish a connection via Letta Code CLI v0.34.2 for the SENG_691 Group Project located at `C:\2026_Fall\691 Stuff\Group_Project\SENG_691_PROJ`. The high-level goal is executing Phase 3 tasks related to resource budgets and analytics on branch `feature/per-task-resource-budget...
+
+  tool call: Read
+
+[compaction 3] event_message compaction {"trigger":"context_window_limit"}
+  terminal line: ~2k → ~1k tokens (20% smaller) · near context limit · 5 facts kept
+  messages: 9 -> 7   tokens (history): 1847 -> 1472   window: 30000
+  facts_preserved: {"files":3,"commands":0,"errors":0,"requirements":2,"decisions":0,"openTasks":0}
+  budget_reason: ~2k of 30k tokens in use (6%): 450 word summary, tool output compressed to 800 chars.
+  summary (first 300 chars): **High level goals:** Establish connection via Letta Code CLI v0.34.2 for SENG_691 Group Project at `C:\2026_Fall\691 Stuff\Group_Project\SENG_691_PROJ`. Execute Phase 3 tasks related to resource budgets and analytics on branch `feature/per-task-resource-budgets`. Explicit request: Create `scratch/b...
+  step usage: context_tokens=25729
+
+[compaction 4] event_message compaction {"trigger":"context_window_limit"}
+  terminal line: ~2k → ~1k tokens (19% smaller) · near context limit · 5 facts kept
+  messages: 8 -> 6   tokens (history): 1728 -> 1406   window: 30000
+  facts_preserved: {"files":3,"commands":0,"errors":0,"requirements":2,"decisions":0,"openTasks":0}
+  budget_reason: ~2k of 30k tokens in use (6%): 450 word summary, tool output compressed to 800 chars.
+  summary (first 300 chars): **High level goals**: Establish connection via Letta Code CLI v0.34.2 for SENG_691 Group Project at `C:\2026_Fall\691 Stuff\Group_Project\SENG_691_PROJ`. Execute Phase 3 tasks related to resource budgets and analytics on branch `feature/per-task-resource-budgets`. Explicit request: Create `scratch/b...
+
+// 4 compactions in one message: the system prompt + tool definitions (~24k tokens) cannot be compacted
+// and stay above the 24k trigger, so every preflight/post-turn check compacted the ~2k of history again.

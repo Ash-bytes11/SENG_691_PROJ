@@ -15,6 +15,7 @@ import type {
   ProviderTurnInput,
 } from "@/backend/dev/provider-turn-executor";
 import { ProviderTurnExecutor } from "@/backend/dev/provider-turn-executor";
+import { BudgetedTurnExecutor } from "./budgeted-turn-executor";
 import type { LocalCompactionStats } from "./compaction";
 import type { LocalMessage } from "./local-message";
 
@@ -60,15 +61,17 @@ export function createLocalExecutor(
   if (options.executionMode === "deterministic-reflection") {
     return new DeterministicReflectionExecutor();
   }
-  return new ProviderTurnExecutor(
-    new PiStreamAdapter({
-      stream: options.stream,
-      localProviderAuthStorageDir: options.storageDir,
-      modelsRuntime,
-      onContextWindowOverflow,
-      onContextPressure,
-      onLlmStart,
-      onLlmEnd,
-    }),
+  return new BudgetedTurnExecutor(
+    new ProviderTurnExecutor(
+      new PiStreamAdapter({
+        stream: options.stream,
+        localProviderAuthStorageDir: options.storageDir,
+        modelsRuntime,
+        onContextWindowOverflow,
+        onContextPressure,
+        onLlmStart,
+        onLlmEnd,
+      }),
+    ),
   );
 }

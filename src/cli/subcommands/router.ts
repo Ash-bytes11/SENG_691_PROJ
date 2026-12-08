@@ -13,6 +13,7 @@ import { runMessagesSubcommand } from "./messages";
 import { runModelSubcommand } from "./model";
 import { runModsSubcommand } from "./mods";
 import { runPermissionsSubcommand } from "./permissions";
+import { runReplaySubcommand } from "./replay";
 import { runSandboxSubcommand } from "./sandbox";
 import { runSecretSubcommand } from "./secret";
 import { asLegacyAppServerCommand, runServerSubcommand } from "./server";
@@ -105,6 +106,8 @@ export async function runSubcommand(argv: string[]): Promise<number | null> {
       return runServerSubcommand(asLegacyAppServerCommand(rest));
     case "messages":
       return runMessagesSubcommand(rest);
+    case "replay":
+      return runReplaySubcommand(rest);
     case "steps":
       return runStepsSubcommand(rest);
     case "mcp":

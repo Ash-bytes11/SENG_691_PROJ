@@ -1,0 +1,21 @@
+# Recovery after the budget stop (new message, same conversation)
+# agent agent-local-02180477-d160-438d-ac77-c3cf92b8023d, conversation local-conv-1, model ollama/qwen3.5:9b
+$ LETTA_LOCAL_BACKEND_DIR="$PWD/.letta/phase3-local-backend" LETTA_CODE_LOCAL_PROVIDER_TIMEOUT_MS=false \
+    node letta.js --backend local --conversation local-conv-1 --permission-mode standard \
+    --output-format stream-json -p 'Read scratch/budget-demo.md once and tell me how many Step lines it has.'
+
+Reply:
+  The file currently has **5 Step lines**:
+  - Step 2
+  - Step 3
+  - Step 4
+  - Step 5
+  
+  Note: "Step 1" is missing from the file - it should be added as the first step.
+
+result.subtype: success   duration: 36.6 min
+tool calls this task: 1 (Read)   stop reasons: requires_approval, end_turn
+budget_warning events: 0   budget_stop events: 0
+
+// The task ran with a fresh budget (maxToolCalls 6) and ended normally with end_turn.
+// Note: the model miscounted; the file has 4 Step lines (Step 2 to Step 5), it listed them correctly.

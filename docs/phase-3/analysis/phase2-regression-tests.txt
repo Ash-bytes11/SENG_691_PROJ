@@ -1,0 +1,16 @@
+# Phase 2 regression suites, run 2026-12-08 on PR #10 head 533043d
+$ bun test src/backend/local/compaction*.test.ts src/backend/local/transcript-search*.test.ts src/permissions/
+bun test v1.4.4 (38afee6c8)
+
+src/permissions/permissions-checker.test.ts:
+[permissions] trace {"toolName":"Bash","engine":"v2","decision":"ask","query":"Bash(npm install)","events":[{"stage":"memory-dir-check","message":"No agent context; skipped"},{"stage":"default-decision","message":"Default: ask"}]}
+[permissions] trace {"toolName":"ShellCommand","engine":"v2","decision":"allow","matchedRule":"Bash(curl:*)","query":"Bash(curl -s http://localhost:4321/health)","events":[{"stage":"memory-dir-check","message":"No agent context; skipped"},{"stage":"allow-rule","pattern":"Bash(curl:*)","matched":true}]}
+[permissions] dual-eval mismatch {"toolName":"ShellCommand","primary":{"engine":"v2","decision":"allow","matchedRule":"Bash(curl:*)"},"shadow":{"engine":"v1","decision":"ask"}}
+
+src/permissions/sandbox-gate.test.ts:
+[sandbox] WARNING: agent shell sandbox requested filesystem isolation, but no kernel sandbox backend is available (test). Continuing without filesystem sandbox isolation.
+
+ 584 pass
+ 0 fail
+ 1253 expect() calls
+Ran 584 tests across 25 files. [1101.00ms]

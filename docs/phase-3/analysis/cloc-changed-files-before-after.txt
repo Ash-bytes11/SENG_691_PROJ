@@ -1,0 +1,31 @@
+# cloc 2.12, run 2026-12-08: existing files changed in Phase 3
+
+## Before: phase-2 tag
+github.com/AlDanial/cloc v 2.12  T=0.55 s (10.9 files/s, 10460.4 lines/s)
+----------------------------------------------------------------------------------------------
+File                                                       blank        comment           code
+----------------------------------------------------------------------------------------------
+src/backend/local/local-store.ts                             197             80           2990
+src/cli/helpers/accumulator.ts                               135            195           1232
+src/backend/dev/provider-turn-executor.ts                     44             32            489
+src/cli/subcommands/router.ts                                  6              0            152
+src/permissions/explanation.ts                                17              0            122
+src/backend/local/local-executor-factory.ts                    4              0             70
+----------------------------------------------------------------------------------------------
+SUM:                                                         403            307           5055
+----------------------------------------------------------------------------------------------
+
+## After: PR #10 head 533043d
+github.com/AlDanial/cloc v 2.12  T=0.03 s (177.6 files/s, 170140.6 lines/s)
+----------------------------------------------------------------------------------------------
+File                                                       blank        comment           code
+----------------------------------------------------------------------------------------------
+src/backend/local/local-store.ts                             197             80           2990
+src/cli/helpers/accumulator.ts                               129            195           1196
+src/backend/dev/provider-turn-executor.ts                     45             33            478
+src/cli/subcommands/router.ts                                  6              0            155
+src/permissions/explanation.ts                                20              0            146
+src/backend/local/local-executor-factory.ts                    4              0             73
+----------------------------------------------------------------------------------------------
+SUM:                                                         401            308           5038
+----------------------------------------------------------------------------------------------

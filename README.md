@@ -27,6 +27,8 @@ Letta Code can be used interactively, or to power always-on agents that work pro
 | [Messaging Integrations](https://docs.letta.com/letta-code/channels) | Chat with the same agent from Slack, Telegram, your browser (chat.letta.com) including mobile, and through [custom channels](https://github.com/letta-ai/skills/blob/main/letta/creating-letta-code-channels/SKILL.md) |
 | [Hooks](https://docs.letta.com/letta-code/hooks) | Run custom scripts at key points of agent execution to automate workflows |
 | [Permissions](https://docs.letta.com/letta-code/permissions) | Set permission modes and customize what actions are auto-approved or auto-denied |
+| [Agent run replay](docs/agent-run-replay.md) (local backend) | `letta replay <conversation-id>` exports a conversation as a JSON or HTML timeline of prompts, tool calls, permission decisions, compaction events and budget stops, with secrets redacted |
+| [Per task resource budgets](docs/per-task-resource-budgets.md) (local backend) | Caps each task's input and output tokens, tool calls and run time, warns at 75% of any limit, and stops the task cleanly at a hard limit with the reason logged for `letta replay` |
 | [Crons & Schedules](https://docs.letta.com/letta-code/scheduling) | Configure heartbeats and crons, and let agents work across time with self-managed schedules |
 | [Remote computers](https://docs.letta.com/platform/computers/byom) (requires signing in with Letta) | Agents work across multiple computers. Connect any machine by running `letta server --computer-name "..."` |
 | [Secrets](https://docs.letta.com/letta-code/secrets) (requires signing in with Letta) | Make secrets available as environment variables (across machines) while obfuscating their values from context |
@@ -46,6 +48,32 @@ npm install -g @letta-ai/letta-code
 
 <!-- Added by Iris: Setup, Authentication, and Cloud Limits documentation -->
 For additional information about authentication, API keys, and Letta Cloud storage limits, see the [Setup, Authentication, and Cloud Limits Guide](docs/setup-authentication-cloud-limits.md).
+
+### Team development setup
+
+The following local-backend sequence is verified for this repository's Phase 3 work:
+
+```bash
+git clone https://github.com/Ash-bytes11/SENG_691_PROJ.git
+cd SENG_691_PROJ
+make install
+make test
+make dependencies
+make run
+```
+
+`make run` builds the Node artifact and starts a new local-backend agent. It stores demo data in `.letta/phase3-local-backend/` inside the project, not in the user's normal Letta storage. On a fresh clone, configure a model provider before entering a task:
+
+```text
+/connect chatgpt
+# Complete the browser sign-in flow.
+/model
+# Select an available model.
+```
+
+An optional model handle can be supplied only after a provider is connected, for example `make run MODEL=openai-codex/gpt-5.6-terra`. Never commit API keys, tokens, or local-backend data.
+
+The Makefile targets are `install`, `build`, `run`, `test`, and `dependencies`. The `dependencies` target prints every direct production and development dependency with its declared version.
 
 
 

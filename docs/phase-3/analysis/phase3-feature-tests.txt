@@ -1,0 +1,11 @@
+# Phase 3 feature tests, run 2026-12-08 on PR #10 head 0848b80 (Linux, Bun 1.4.4)
+$ bun test src/backend/local/task-budget-tracker.test.ts src/backend/local/budgeted-turn-executor.test.ts src/cli/helpers/event-status-lines.test.ts src/backend/local/run-replay.test.ts src/backend/local/replay-redaction.test.ts
+bun test v1.4.4 (38afee6c8)
+
+src/backend/local/run-replay.test.ts:
+No local transcript found for conversation "does-not-exist".
+
+ 47 pass
+ 0 fail
+ 136 expect() calls
+Ran 47 tests across 5 files. [726.00ms]

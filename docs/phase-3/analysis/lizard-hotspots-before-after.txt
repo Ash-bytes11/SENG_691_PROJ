@@ -1,0 +1,24 @@
+# lizard 1.26.1, run 2026-12-08: functions over CCN 15 in existing files changed in Phase 3
+
+## Before: phase-2 tag
+src/backend/local/local-store.ts:543: warning: updateAgent has 60 NLOC, 24 CCN, 394 token, 2 PARAM, 60 length, 0 ND
+src/backend/local/local-store.ts:1865: warning: projectTailMessagesForConversation has 50 NLOC, 16 CCN, 319 token, 3 PARAM, 52 length, 0 ND
+src/backend/local/local-store.ts:2880: warning: persistConversationTranscript has 76 NLOC, 20 CCN, 345 token, 6 PARAM, 82 length, 0 ND
+src/backend/dev/provider-turn-executor.ts:303: warning: createUsageStatisticsChunk has 42 NLOC, 17 CCN, 238 token, 2 PARAM, 42 length, 0 ND
+src/backend/dev/provider-turn-executor.ts:434: warning: symbol.asyncIterator has 108 NLOC, 18 CCN, 460 token, 0 PARAM, 115 length, 0 ND
+src/cli/subcommands/router.ts:40: warning: subcommandNeedsEarlyBackendMode has 35 NLOC, 27 CCN, 104 token, 1 PARAM, 35 length, 0 ND
+src/cli/subcommands/router.ts:76: warning: runSubcommand has 81 NLOC, 38 CCN, 357 token, 1 PARAM, 83 length, 0 ND
+src/cli/helpers/accumulator.ts:684: warning: resolveAssistantLineId has 68 NLOC, 29 CCN, 360 token, 2 PARAM, 83 length, 0 ND
+src/cli/helpers/accumulator.ts:768: warning: resolveReasoningLineId has 68 NLOC, 29 CCN, 360 token, 2 PARAM, 79 length, 0 ND
+src/cli/helpers/accumulator.ts:919: warning: onChunk has 410 NLOC, 123 CCN, 2341 token, 3 PARAM, 550 length, 0 ND
+
+## After: PR #10 head 533043d
+src/backend/local/local-store.ts:543: warning: updateAgent has 60 NLOC, 24 CCN, 394 token, 2 PARAM, 60 length, 0 ND
+src/backend/local/local-store.ts:1865: warning: projectTailMessagesForConversation has 50 NLOC, 16 CCN, 319 token, 3 PARAM, 52 length, 0 ND
+src/backend/local/local-store.ts:2880: warning: persistConversationTranscript has 76 NLOC, 20 CCN, 345 token, 6 PARAM, 82 length, 0 ND
+src/backend/dev/provider-turn-executor.ts:425: warning: symbol.asyncIterator has 108 NLOC, 18 CCN, 460 token, 0 PARAM, 115 length, 0 ND
+src/cli/subcommands/router.ts:41: warning: subcommandNeedsEarlyBackendMode has 35 NLOC, 27 CCN, 104 token, 1 PARAM, 35 length, 0 ND
+src/cli/subcommands/router.ts:77: warning: runSubcommand has 83 NLOC, 39 CCN, 366 token, 1 PARAM, 85 length, 0 ND
+src/cli/helpers/accumulator.ts:641: warning: resolveAssistantLineId has 68 NLOC, 29 CCN, 360 token, 2 PARAM, 83 length, 0 ND
+src/cli/helpers/accumulator.ts:725: warning: resolveReasoningLineId has 68 NLOC, 29 CCN, 360 token, 2 PARAM, 79 length, 0 ND
+src/cli/helpers/accumulator.ts:876: warning: onChunk has 411 NLOC, 123 CCN, 2346 token, 3 PARAM, 551 length, 0 ND

@@ -1,0 +1,15 @@
+# Repository checks, run 2026-12-08 on PR #10 head 533043d
+$ bun run check
+[1/12] circular dependencies .......... PASS  12.6s  (2,228 files)
+[2/12] layer boundaries ............... PASS  0.2s
+[3/12] exported function style ........ PASS  0.1s
+[4/12] filename casing ................ PASS  0.0s
+[5/12] source file size ............... PASS  0.1s
+[6/12] module ownership ............... PASS  2.0s
+[7/12] test mock isolation ............ PASS  0.0s
+[8/12] test coverage .................. PASS  0.0s
+[9/12] skill frontmatter .............. PASS  0.0s
+[10/12] bundled skill scripts .......... PASS  0.0s
+[11/12] biome .......................... PASS  5.9s  (2,166 files)
+[12/12] typescript ..................... PASS  25.4s
+✓ 12 checks passed in 46.5s

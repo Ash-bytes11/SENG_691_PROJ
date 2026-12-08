@@ -300,46 +300,37 @@ export function estimateProviderRequestBytes(
   return total > 0 ? total : undefined;
 }
 
+function definedNumberFields(
+  fields: Record<string, number | undefined>,
+): Record<string, number> {
+  const defined: Record<string, number> = {};
+  for (const [key, value] of Object.entries(fields)) {
+    if (value !== undefined) defined[key] = value;
+  }
+  return defined;
+}
+
 function createUsageStatisticsChunk(
   usage: Usage | undefined,
   contextTokensEstimate?: number,
 ): LettaStreamingResponse | undefined {
-  const promptTokens = usage?.input;
-  const completionTokens = usage?.output;
-  const totalTokens = usage?.totalTokens;
   const usageContextTokens = usage ? contextTokensFromUsage(usage) : undefined;
-  const contextTokens = usageContextTokens ?? contextTokensEstimate;
-  const cachedInputTokens = usage?.cacheRead;
-  const cacheWriteTokens = usage?.cacheWrite;
-  const reasoningTokens = usage?.reasoning;
-  if (
-    promptTokens === undefined &&
-    completionTokens === undefined &&
-    totalTokens === undefined &&
-    cachedInputTokens === undefined &&
-    cacheWriteTokens === undefined &&
-    reasoningTokens === undefined &&
-    contextTokens === undefined
-  ) {
-    return undefined;
-  }
+  const fields = definedNumberFields({
+    prompt_tokens: usage?.input,
+    completion_tokens: usage?.output,
+    total_tokens: usage?.totalTokens,
+    cached_input_tokens: usage?.cacheRead,
+    cache_write_tokens: usage?.cacheWrite,
+    reasoning_tokens: usage?.reasoning,
+    context_tokens: usageContextTokens ?? contextTokensEstimate,
+  });
+  if (Object.keys(fields).length === 0) return undefined;
+  // Catalog price is only known for priced models; local models report 0.
+  const costUsd = usage?.cost?.total;
   return {
     message_type: "usage_statistics",
-    ...(promptTokens !== undefined ? { prompt_tokens: promptTokens } : {}),
-    ...(completionTokens !== undefined
-      ? { completion_tokens: completionTokens }
-      : {}),
-    ...(totalTokens !== undefined ? { total_tokens: totalTokens } : {}),
-    ...(cachedInputTokens !== undefined
-      ? { cached_input_tokens: cachedInputTokens }
-      : {}),
-    ...(cacheWriteTokens !== undefined
-      ? { cache_write_tokens: cacheWriteTokens }
-      : {}),
-    ...(reasoningTokens !== undefined
-      ? { reasoning_tokens: reasoningTokens }
-      : {}),
-    ...(contextTokens !== undefined ? { context_tokens: contextTokens } : {}),
+    ...fields,
+    ...(costUsd !== undefined && costUsd > 0 ? { cost_usd: costUsd } : {}),
   } as unknown as LettaStreamingResponse;
 }
 

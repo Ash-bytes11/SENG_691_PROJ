@@ -47,6 +47,23 @@ npm install -g @letta-ai/letta-code
 <!-- Added by Iris: Setup, Authentication, and Cloud Limits documentation -->
 For additional information about authentication, API keys, and Letta Cloud storage limits, see the [Setup, Authentication, and Cloud Limits Guide](docs/setup-authentication-cloud-limits.md).
 
+### Team development setup
+
+The following local-backend sequence is verified for this repository's Phase 3 work:
+
+```bash
+git clone https://github.com/Ash-bytes11/SENG_691_PROJ.git
+cd SENG_691_PROJ
+make install
+make test
+make dependencies
+make run MODEL=openai-codex/gpt-5.6-terra
+```
+
+`make run` builds the Node artifact and starts a new local-backend agent. It stores demo data in `.letta/phase3-local-backend/` inside the project, not in the user's normal Letta storage. If the supplied model is unavailable for an account, select an available model with `/model` after launch, then start a new local session. Never commit API keys, tokens, or local-backend data.
+
+The Makefile targets are `install`, `build`, `run`, `test`, and `dependencies`. The `dependencies` target prints every direct production and development dependency with its declared version.
+
 
 
 

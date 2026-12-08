@@ -207,6 +207,61 @@ describe("loadReplay", () => {
   });
 });
 
+describe("replay safety", () => {
+  test("missing or corrupt conversation.json falls back without crashing", async () => {
+    mkdirSync(conversationDir, { recursive: true });
+    writeFileSync(
+      join(conversationDir, "messages.jsonl"),
+      sessionRows.map((row) => JSON.stringify(row)).join("\n"),
+    );
+    const missing = await loadReplay(storageDir, "conv-1");
+    expect(missing.agentId).toBeNull();
+    expect(missing.events.length).toBeGreaterThan(0);
+
+    const withFallback = await loadReplay(storageDir, "conv-1", "agent-9");
+    expect(withFallback.agentId).toBe("agent-9");
+
+    writeFileSync(join(conversationDir, "conversation.json"), "{not json");
+    const corrupt = await loadReplay(storageDir, "conv-1", "agent-9");
+    expect(corrupt.agentId).toBe("agent-9");
+  });
+
+  test("secrets are redacted in JSON and HTML exports but not on disk", async () => {
+    const leaky = {
+      ...userPrompt,
+      content: "use OPENAI_API_KEY=sk-AbCdEf1234567890XyZ for this",
+    };
+    const transcript = JSON.stringify({
+      type: "message",
+      timestamp: "2026-01-01T00:00:01.000Z",
+      message: leaky,
+    });
+    writeTranscript(transcript);
+    appendAuditEvent(conversationDir, {
+      type: "permission_decision",
+      timestamp: "2026-01-01T00:00:02.000Z",
+      toolName: "Bash",
+      decision: "allow",
+      explanation:
+        "Allowed: curl -H 'Authorization: Bearer abcdefghijklmnop1234'",
+    });
+
+    const replay = await loadReplay(storageDir, "conv-1");
+    const json = JSON.stringify(replay);
+    const html = replayToHtml(replay);
+    for (const output of [json, html]) {
+      expect(output).not.toContain("sk-AbCdEf1234567890XyZ");
+      expect(output).not.toContain("abcdefghijklmnop1234");
+      expect(output).toContain("[REDACTED]");
+    }
+    expect(replay.redactedSecrets).toBe(2);
+    expect(html).toContain("2 secrets redacted");
+    expect(readFileSync(join(conversationDir, "messages.jsonl"), "utf8")).toBe(
+      transcript,
+    );
+  });
+});
+
 describe("replayToHtml", () => {
   test("escapes transcript text", async () => {
     const message = { ...userPrompt, content: `<script>alert("x")</script>` };

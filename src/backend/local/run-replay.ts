@@ -7,6 +7,7 @@ import {
 } from "@/utils/local-audit-events";
 import type { LocalMessage } from "./local-message";
 import { localMessageDate } from "./local-transcript";
+import { redactFields } from "./replay-redaction";
 
 export type ReplayEvent =
   | { kind: "user_prompt"; timestamp: string; text: string }
@@ -54,7 +55,30 @@ export interface Replay {
   agentId: string | null;
   exportedAt: string;
   skippedLines: number;
+  /** Secrets replaced with [REDACTED] across all events. */
+  redactedSecrets: number;
   events: ReplayEvent[];
+}
+
+/**
+ * Agent id from conversation.json, falling back to the id the caller passed
+ * when the file is missing or unreadable so replay never fails on it.
+ */
+function readConversationAgentId(
+  dir: string,
+  fallback: string | undefined,
+): string | null {
+  try {
+    const conversation = JSON.parse(
+      readFileSync(join(dir, "conversation.json"), "utf8"),
+    ) as { agent_id?: unknown };
+    if (typeof conversation.agent_id === "string") {
+      return conversation.agent_id;
+    }
+  } catch {
+    // Missing or corrupt metadata is not fatal for a replay.
+  }
+  return fallback ?? null;
 }
 
 /**
@@ -111,14 +135,20 @@ export async function loadReplay(
     a.timestamp < b.timestamp ? -1 : a.timestamp > b.timestamp ? 1 : 0,
   );
 
-  const conversationPath = join(dir, "conversation.json");
-  const conversation = JSON.parse(readFileSync(conversationPath, "utf8"));
+  let redactedSecrets = 0;
+  const redactedEvents = events.map((event) => {
+    const { value, count } = redactFields(event);
+    redactedSecrets += count;
+    return value;
+  });
+
   return {
     conversationId,
-    agentId: conversation.agent_id,
+    agentId: readConversationAgentId(dir, agentId),
     exportedAt: new Date().toISOString(),
     skippedLines,
-    events,
+    redactedSecrets,
+    events: redactedEvents,
   };
 }
 
@@ -252,7 +282,7 @@ export function replayToHtml(replay: Replay): string {
 </head>
 <body>
 <h1>Agent run replay</h1>
-<p>Conversation ${escapeHtml(replay.conversationId)} · Agent ${escapeHtml(replay.agentId ?? "unknown")} · Exported ${escapeHtml(replay.exportedAt)} · ${replay.events.length} events · ${replay.skippedLines} skipped lines</p>
+<p>Conversation ${escapeHtml(replay.conversationId)} · Agent ${escapeHtml(replay.agentId ?? "unknown")} · Exported ${escapeHtml(replay.exportedAt)} · ${replay.events.length} events · ${replay.skippedLines} skipped lines · ${replay.redactedSecrets} secrets redacted</p>
 <ol>
 ${items.join("\n")}
 </ol>

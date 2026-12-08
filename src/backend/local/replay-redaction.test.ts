@@ -27,6 +27,11 @@ const cases: Array<[string, string, string]> = [
     `postgres://admin:${REDACTED}@db.example.com/app`,
   ],
   [
+    "email address",
+    "git config user.email aswanth.jk@example.edu",
+    `git config user.email ${REDACTED}`,
+  ],
+  [
     "private key block",
     "-----BEGIN RSA PRIVATE KEY-----\nMIIEow\n-----END RSA PRIVATE KEY-----",
     REDACTED,
@@ -49,6 +54,7 @@ describe("redactSecrets", () => {
       "context_tokens=120000",
       "Task stopped: input token limit reached (2,000,000 tokens used).",
       "raise taskBudgets.maxInputTokens in ~/.letta/settings.json",
+      "git clone git@github.com:Ash-bytes11/SENG_691_PROJ.git",
     ]) {
       expect(redactSecrets(text)).toEqual({ text, count: 0 });
     }

@@ -38,11 +38,14 @@ corrupt `conversation.json` falls back to the agent id given.
 
 Every text field is redacted before export, in both formats: provider keys
 (`sk-...`), GitHub tokens, AWS key ids, Google API keys, Slack tokens, Bearer
-tokens, passwords inside URLs, private key blocks, and values assigned to
+tokens, passwords inside URLs, private key blocks, email addresses (such as
+the git identity an agent sees in its first turn), and values assigned to
 names such as `API_KEY`, `token`, `secret` or `password` become `[REDACTED]`.
 Purely numeric values (for example `max_tokens: 4096`) are kept. The export
-reports how many secrets were redacted. Redaction is pattern based, so review
-an export before sharing it outside the team.
+reports how many values were redacted. Redaction is pattern based: names and
+other personal details are not detected, and `letta messages search` prints raw
+transcript text without redaction, so review an export before sharing it
+outside the team.
 
 | File | Purpose |
 |---|---|

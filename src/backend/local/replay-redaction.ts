@@ -1,5 +1,5 @@
 /**
- * Secret redaction for agent run replay exports. Applied to every text field
+ * Secret and email redaction for agent run replay exports. Applied to every text field
  * of a replay before it is written as JSON or HTML, so keys and tokens that
  * passed through a session never leave the machine in an export. The
  * transcript on disk is never changed.
@@ -41,6 +41,13 @@ const RULES: RedactionRule[] = [
     pattern:
       /(\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@]+:)(?!\[REDACTED\])[^\s@/]+(@)/gi,
     replace: (_match, before, at) => `${before}${REDACTED}${at}`,
+  },
+  // Email addresses, for example the git identity in an agent's first turn.
+  // git@host is the SSH user for git remotes, not a personal address.
+  {
+    pattern:
+      /\b(?!git@)[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/g,
+    replace: whole,
   },
   // Assignments to secret looking names: API_KEY=..., "password": "...".
   // Pure numbers are kept so settings such as max_tokens: 4096 survive.

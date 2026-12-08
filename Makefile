@@ -2,6 +2,7 @@
 
 BUN ?= bun
 MODEL ?=
+MODEL_ARG := $(if $(MODEL),--model "$(MODEL)")
 LOCAL_BACKEND_DIR ?= $(CURDIR)/.letta/phase3-local-backend
 
 install:
@@ -11,8 +12,7 @@ build:
 	$(BUN) run build
 
 run: build
-	@test -n "$(MODEL)" || (echo "Usage: make run MODEL=<model-handle>"; exit 2)
-	LETTA_LOCAL_BACKEND_DIR="$(LOCAL_BACKEND_DIR)" node letta.js --backend local --new-agent --toolset default --permission-mode standard --model "$(MODEL)"
+	LETTA_LOCAL_BACKEND_DIR="$(LOCAL_BACKEND_DIR)" node letta.js --backend local --new-agent --toolset default --permission-mode standard $(MODEL_ARG)
 
 test:
 	$(BUN) run check

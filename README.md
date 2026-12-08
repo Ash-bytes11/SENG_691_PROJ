@@ -57,10 +57,19 @@ cd SENG_691_PROJ
 make install
 make test
 make dependencies
-make run MODEL=openai-codex/gpt-5.6-terra
+make run
 ```
 
-`make run` builds the Node artifact and starts a new local-backend agent. It stores demo data in `.letta/phase3-local-backend/` inside the project, not in the user's normal Letta storage. If the supplied model is unavailable for an account, select an available model with `/model` after launch, then start a new local session. Never commit API keys, tokens, or local-backend data.
+`make run` builds the Node artifact and starts a new local-backend agent. It stores demo data in `.letta/phase3-local-backend/` inside the project, not in the user's normal Letta storage. On a fresh clone, configure a model provider before entering a task:
+
+```text
+/connect chatgpt
+# Complete the browser sign-in flow.
+/model
+# Select an available model.
+```
+
+An optional model handle can be supplied only after a provider is connected, for example `make run MODEL=openai-codex/gpt-5.6-terra`. Never commit API keys, tokens, or local-backend data.
 
 The Makefile targets are `install`, `build`, `run`, `test`, and `dependencies`. The `dependencies` target prints every direct production and development dependency with its declared version.
 

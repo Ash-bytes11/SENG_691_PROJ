@@ -47,6 +47,7 @@
     "dist/channels-telegram.js.map",
     "dist/types",
     "docs",
+    "!docs/phase-3",
     "dist/agent-presets-*.js",
     "dist/agent-presets-*.js.map"
   ],

@@ -20,7 +20,7 @@ sequence was reproduced headless on a local Ollama model.
 | Adaptive compaction | [compaction.txt](compaction.txt), [s3](figures/s3-compaction.png) | Lowering the context window made the recovery message trigger compaction automatically, with no `/compact`. Each compaction reports tokens and messages before and after, a word budget explained against the window (`~2k of 30k tokens in use (7%)`) and 5 preserved facts (3 files, 2 requirements). |
 | Faster search | [search.txt](search.txt), [s4](figures/s4-search.png) | `letta messages search --query "budget-demo"`, scoped to the conversation, returned 10 hits in 0.66 s, including process start. Hits include tool calls, a tool result and compaction summaries, so summarized history stays searchable. |
 | Permission explanations | [replay.json](replay.json) (`permission_decision` events) | All 7 tool calls have a recorded decision and explanation: Reads `Allowed: Within working directory`, Write and Edit calls `Allowed: matched Write(<repo>/scratch/**) (CLI)` and `Edit(...)`, each with rule scope and evaluation path. |
-| Replay and audit export | [replay.json](replay.json), [replay.html](replay.html), [replay.png](replay.png) | One 44-event timeline covering prompts, replies, 7 tool calls and results, 7 permission decisions, 4 compactions and 1 `budget_stop`, with 0 skipped lines. The fake key `sk-demo1234567890abcdef` appears only as `OPENAI_API_KEY=[REDACTED]` (13 redactions). No real key or token is present. |
+| Replay and audit export | [replay.json](replay.json), [replay.html](replay.html), [replay.png](replay.png) | One 44-event timeline covering prompts, replies, 7 tool calls and results, 7 permission decisions, 4 compactions and 1 `budget_stop`, with 0 skipped lines. 15 redactions: the fake demo key appears only as `OPENAI_API_KEY=[REDACTED]` (13) and the git email as `<[REDACTED]>` (2). No real key, token or email address is present. Exported after rebasing onto `202228f` (email redaction), from the same saved session data. |
 
 ## Settings used for the evidence run
 
@@ -37,8 +37,9 @@ sequence was reproduced headless on a local Ollama model.
 
 * **Relative allow rules do not match on Windows.** `Write(scratch/**)` never matched the absolute path the model sent (`C:/.../scratch/budget-demo.md`). Every Write was denied in headless mode until the rule used the absolute path.
 * **Compaction repeats when the fixed prompt is over the trigger.** The system prompt plus tool definitions (about 24k tokens) cannot be compacted. With a 30k window, every preflight and post-turn check compacted the roughly 2k of history again: 4 compactions in one message, and the message took 36.6 min.
-* **Compaction summaries keep secrets verbatim.** The fake key was preserved as a "requirement" in every summary. Replay redacts it, but `letta messages search` returns raw text, so [search.txt](search.txt) contains the fake key.
-* **Replay does not redact personal data.** The first-turn environment reminder, including the git user name and email, appears in `replay.json`, `replay.html` and `replay.png`.
+* **Compaction summaries keep secrets verbatim.** The fake key was preserved as a "requirement" in every summary. Replay redacts it, but `letta messages search` prints raw transcript text (a known limitation).
+* **[search.txt](search.txt) was masked by hand.** The fake key in its output was replaced with `[REDACTED]` after the run, because `messages search` does not redact.
+* **Replay redacted secrets but not personal data** in the first export: the git email from the first-turn environment reminder was visible. Fixed by `202228f`; the re-exported files show it as `[REDACTED]`. The git user name is still shown, because names are not detected.
 * **Model quality.** qwen3.5:9b skipped "Step 1", so the file has Step 2 to Step 5. In recovery it answered "5 Step lines" while listing the 4 it found.
 * Headless `--conversation` cannot be combined with `--agent`. Pass only `--conversation`.
 

@@ -13,6 +13,7 @@ Raw outputs captured on 2026-12-08 from PR #10, with rendered images in
 | `phase3-feature-tests.txt` | Budget and replay tests: 46 of 46 pass |
 | `phase2-regression-tests.txt` | Compaction, transcript search and permission suites: 584 of 584 pass |
 | `repo-checks.txt` | `bun run check`: 12 of 12 checks pass |
+| `ci-checks.txt` | GitHub Actions on PR #10: 37 passed, 12 API jobs failed for lack of Letta secrets, 9 macOS jobs cancelled, as on the Phase 2 PRs |
 
 See `../code-analytics.md` for the per file before and after table and the
 hotspot mitigation notes.
